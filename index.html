@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Booth">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Booth Tablet</title>
+<link rel="apple-touch-icon" href="img/icon-152.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main>
+  <section id="menu" class="screen menu">
+    <h1>What’s this tablet doing today?</h1>
+    <div class="choices">
+      <button type="button" class="choice c-foundry" data-go="foundry"><img src="img/gkf-logo.png" alt="Game Knight Foundry"><span>Booth display</span></button>
+      <button type="button" class="choice c-levelup" data-go="levelup"><img src="img/lug-logo.png" alt="Level Up Gloucester"><span>Booth display</span></button>
+      <button type="button" class="choice c-timer" data-go="timer"><strong>Timer</strong><span>Countdown or turn clock</span></button>
+      <button type="button" class="choice c-tracker" data-go="tracker"><strong>Game tracker</strong><span>Scores, turns and rounds</span></button>
+    </div>
+    <p class="hint">To leave a booth display, press and hold its logo for two seconds. Tap the picture for the next slide.</p>
+    <p id="offline" class="offline" role="status"></p>
+  </section>
+
+  <section id="show" class="screen show" hidden>
+    <div class="stage" id="stage"></div>
+    <button type="button" class="logo-hold" id="show-logo" aria-label="Hold to return to the menu"><img alt=""></button>
+    <div class="scan"><img id="show-qr" alt=""><p><b id="show-qrtext"></b><span id="show-url"></span></p></div>
+  </section>
+
+  <section id="timer" class="screen tool" hidden>
+    <header class="bar">
+      <button type="button" data-go="menu">Menu</button>
+      <div class="tabs">
+        <button type="button" data-mode="countdown" aria-pressed="true">Countdown</button>
+        <button type="button" data-mode="turns" aria-pressed="false">Turn clock</button>
+      </div>
+      <button type="button" id="sound" aria-pressed="true">Sound on</button>
+    </header>
+    <div class="clock" id="clock">
+      <p id="clock-label" class="clock-label"></p>
+      <div id="time" class="time" role="timer">10:00</div>
+      <div class="track"><i id="track"></i></div>
+    </div>
+    <div class="row" id="presets"></div>
+    <div class="row">
+      <button type="button" id="minus">−1 min</button>
+      <button type="button" id="start" class="primary">Start</button>
+      <button type="button" id="plus">+1 min</button>
+      <button type="button" id="treset">Reset</button>
+    </div>
+  </section>
+
+  <section id="tracker" class="screen tool" hidden>
+    <header class="bar">
+      <button type="button" data-go="menu">Menu</button>
+      <p id="round" class="round" role="status"></p>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="setup-toggle" aria-expanded="false">Set up</button>
+      <button type="button" id="next" class="primary">Next turn</button>
+    </header>
+    <div class="setup" id="setup" hidden>
+      <span>Players</span>
+      <button type="button" id="fewer" aria-label="Fewer players">−</button><b id="count"></b><button type="button" id="more" aria-label="More players">+</button>
+      <span>New game from</span>
+      <button type="button" data-from="0">0</button><button type="button" data-from="20">20</button><button type="button" data-from="40">40</button>
+      <button type="button" id="pick">Pick who goes first</button>
+    </div>
+    <div class="players" id="players"></div>
+  </section>
+</main>
+<noscript>This page needs JavaScript turned on.</noscript>
+</body>
+</html>
